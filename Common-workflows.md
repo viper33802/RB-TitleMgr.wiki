@@ -69,7 +69,7 @@ Things the form checks:
 2. Check the **Barcode**. The app fills in the best choice:
    - **Reuse** (preferred): one of this title's existing barcodes with status **Known** and the fewest rentals. Open **Reuse one of this title's N barcode(s)** to pick another. Barcodes with other statuses (Damaged, WrongTitle, Fraud, ...) are shown greyed and can't be picked.
    - **New barcode**: the next free number. New titles always get a new barcode.
-   - You can also type a barcode. The line under the box tells you what it is: *new barcode*, *this title's barcode*, or *belongs to <title> ... adding it reassigns the barcode*.
+   - You can also type a barcode. The line under the box tells you what it is: *new barcode*, *this title's barcode*, or *belongs to (another title) ... adding it reassigns the barcode*.
 3. Click **Add to sheet #N** (or press Enter). The label goes on the sheet at position N and the search box is empty again for the next disc. To use another position, click it on the sheet first.
 
 What happens to a barcode:
@@ -193,7 +193,7 @@ To empty the carousel completely, see [Maintenance → Clear the carousel](Maint
 Use this for a title that was created by mistake, a duplicate, or a format you will never stock.
 
 1. **Titles** → click the title → **Remove...** (top of the panel).
-2. If the title has more than one format, choose **only <format> <id>** or **the whole title (N formats)**. A title with one format goes straight to the preview.
+2. If the title has more than one format, choose **only (format) (id)**, e.g. *only Blu-ray 7996*, or **the whole title (N formats)**. A title with one format goes straight to the preview.
 3. Read the preview:
    - which catalog entries are removed;
    - whether the title group is deleted too;

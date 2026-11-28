@@ -170,8 +170,8 @@ The first line is green "**No problems found.**" or red "**N problem(s)**", foll
 | Line | Meaning | What to do |
 |---|---|---|
 | **OUT OF ORDER** / "inventory.data is out of order at record N" | Some barcodes are out of place | [Sort inventory.data](#sort-inventorydata) |
-| "ProductCatalog <id>: the kiosk would skip this title (...)" | That title has a value the kiosk can't read; the reason is in brackets (up to 50 are listed) | Fix it via Titles → Edit, or report it |
-| "<table>: N rows read, N unreadable, header says N" or "pages do not re-encode identically" | profile.data is damaged | Don't copy it to the kiosk. Restore a backup and report it |
+| "ProductCatalog (id): the kiosk would skip this title (...)" | That title has a value the kiosk can't read; the reason is in brackets (up to 50 are listed) | Fix it via Titles → Edit, or report it |
+| "(table): N rows read, N unreadable, header says N" or "pages do not re-encode identically" | profile.data is damaged | Don't copy it to the kiosk. Restore a backup and report it |
 | "N duplicate barcode(s) from Redbox's export (harmless)" | The same barcode appears twice in Redbox's own file (a stock Redbox file has a couple of dozen) | Nothing. Shown for information |
 | "N barcode(s) point to N title id(s) that profile.data has no entry for (left over from removed titles)" | **Orphaned barcodes**: their title no longer exists, so the kiosk can't rent them. New titles never reuse these IDs. | Usually nothing. To use such a disc again, add it in Add discs and reuse its barcode for the right title |
 
