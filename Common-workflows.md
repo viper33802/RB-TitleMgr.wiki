@@ -1,6 +1,6 @@
 # Common workflows
 
-Step-by-step guides for the everyday jobs. Terms (title, format, title group, barcode status, carousel) are explained on [Home](Home#words-used-in-this-wiki).
+Step-by-step guides for the everyday jobs. New to the app? Read [How the app works](Home#how-the-app-works-read-this-first) first: it explains pending barcodes, the **Finish** button and backups. Words like *title group* or *barcode status* are explained in [Words used in this wiki](Home#words-used-in-this-wiki).
 
 Contents:
 - [Preparing: copy the files off the kiosk](#preparing-copy-the-files-off-the-kiosk)
@@ -16,26 +16,27 @@ Contents:
 
 ## Preparing: copy the files off the kiosk
 
-The app runs on a second computer (the kiosk may have no printer or internet) and works on **copies** of the kiosk's files.
+You run the app on a separate computer (the kiosk usually has no printer or internet), and it works on **copies** of the kiosk's two files.
 
 1. On the kiosk, copy `profile.data` and `inventory.data` from its data folder to a USB stick or network share.
 2. Put the copies on the computer running RB TitleManager. Keep an untouched set of the originals as well.
 3. In the app: **Settings → Data files**, select the two copies, click **Save & open** (see [Installation](Installation#1-data-files)).
-4. If a red **"inventory.data is out of order"** banner appears, fix that first: [Maintenance → Sort inventory.data](Maintenance#sort-inventorydata).
+4. The bar at the very bottom of the window now shows how many tables and barcode records were loaded.
+5. If a red **"inventory.data is out of order"** bar appears across the top, fix that first: [Maintenance → Sort inventory.data](Maintenance#sort-inventorydata).
 
 Tips:
-- Always take **both** files from the same moment, and later put both back together. They belong together: inventory.data points to titles in profile.data.
-- The app writes into the selected copies. It also keeps its own backups (see [Settings and data safety](Settings-and-data-safety)), but your own copy of the originals is the safest fallback.
+- Always take **both** files at the same time, and later put both back together. They belong together: the barcodes in `inventory.data` point to titles in `profile.data`.
+- The app saves its changes into the copies you selected. It also keeps its own backups (see [Settings and data safety](Settings-and-data-safety)), but an untouched copy of the originals is the safest fallback.
 
 ---
 
 ## Adding discs
 
-**Add discs** is the main screen. It handles one disc at a time. The label sheet and the session log are always on the right.
+**Add discs** (the first tab) is the main screen. You handle one disc at a time. On the right you always see the label sheet and, below it, the **Session** box: a log of everything you changed since opening the files, and the **Finish** button that saves your barcodes.
 
 ### 1. Find the title
 
-Type the title printed on the disc. Each row is one title group with the formats it has (DVD / Blu-ray / 4K UHD, or the game platform). Use ↑ ↓ and Enter, or click a row.
+Type the title printed on the disc into the search box. Each row is one movie or game, with the formats it already has (DVD / Blu-ray / 4K UHD, or the console). Use ↑ ↓ and Enter, or click a row.
 
 ![Find a title](images/add-discs-search.png)
 
@@ -44,7 +45,7 @@ Type the title printed on the disc. Each row is one title group with the formats
 1. Below the list, click **Look up movie "..." on TMDB** or **Look up game on IGDB**. The search runs straight away.
 2. Click the right match. The new-title form is filled in: title, date, rating, genres, runtime, cast, studio, box office, description and poster.
 3. Check the form. For a movie, pick the **Format** of the disc in your hand. For a game, check the **Platform**.
-4. Click **Create title and continue**. The title is written to profile.data right away.
+4. Click **Create title and continue**. The new title is saved into `profile.data` right away, and you go on to step 3 with it.
 
 | Matches | Pre-filled form |
 |---|---|
@@ -53,48 +54,49 @@ Type the title printed on the disc. Each row is one title group with the formats
 No match, or no internet? Click **fill it in by hand**.
 
 Things the form checks:
-- **Possible duplicate:** if a title with the same name and year exists, the app asks before creating another. For a movie that is usually a sign you should **add a format** to the existing title instead (next section).
-- **Platform shows "choose...":** IGDB's platform has no matching product type in this profile.data. Pick the platform yourself; *Create* stays off until you do.
-- **PS5 and Xbox Series X|S:** you can pick them, but the form warns that the **stock kiosk shows them as DVD** (see [Troubleshooting](Troubleshooting#ps5--xbox-series-xs-titles-show-as-dvd)).
-- **VR games:** PlayStation VR games are listed as **PS4**, PS VR2 games as **PS5** (VR games ship on the console's discs). PC-only VR games are not listed: they have no discs.
-- Every date the app writes is checked, because the kiosk silently skips a whole title over one bad value.
+- **Possible duplicate:** if a title with the same name and year already exists, the app asks before creating another one. For a movie, that usually means you should **add a format** to the existing movie instead (step 3 below).
+- **Platform says "choose...":** the console IGDB reports isn't one of the formats your `profile.data` knows. Pick the right one from the list; the create button stays off until you do.
+- **PS5 and Xbox Series X|S:** you can pick them, but the form warns that the kiosk program as Redbox left it **shows them as DVDs** (see [Troubleshooting](Troubleshooting#my-ps5-or-xbox-series-xs-game-shows-as-a-dvd-on-the-kiosk)).
+- **VR games:** PlayStation VR games are listed under **PS4**, PlayStation VR2 games under **PS5**, because they are sold on the console's normal discs. Games only for PC VR headsets aren't listed: there are no discs for them.
+- Every date is checked before saving, because the kiosk silently skips a whole title if one date is in the wrong form.
 
 ### 3. The disc: format and barcode
 
 ![Disc step](images/add-discs-disc.png)
 
 1. Under **This disc is**, click the disc's format.
-   - A **dashed button with a +** (e.g. *4K UHD +*) means the title has no entry in that format yet. Click it and confirm **Add ...** to add that format to the title group. It copies the title's details into a new catalog entry in profile.data.
+   - A **dashed button with a +** (e.g. *4K UHD +*) means the movie doesn't have that format yet. Click it and confirm **Add ...** to add it. The app copies the movie's details into a new title for that format and saves it in `profile.data`.
    - The last format used stays selected for the next disc.
 2. Check the **Barcode**. The app fills in the best choice:
-   - **Reuse** (preferred): one of this title's existing barcodes with status **Known** and the fewest rentals. Open **Reuse one of this title's N barcode(s)** to pick another. Barcodes with other statuses (Damaged, WrongTitle, Fraud, ...) are shown greyed and can't be picked.
-   - **New barcode**: the next free number. New titles always get a new barcode.
-   - You can also type a barcode. The line under the box tells you what it is: *new barcode*, *this title's barcode*, or *belongs to (another title) ... adding it reassigns the barcode*.
-3. Click **Add to sheet #N** (or press Enter). The label goes on the sheet at position N and the search box is empty again for the next disc. To use another position, click it on the sheet first.
+   - **Reuse** (preferred): a barcode this title already has in `inventory.data` that is marked *Known* (a normal disc) and has the fewest rentals. Redbox's file has thousands of such numbers for popular titles. Open **Reuse one of this title's N barcode(s)** to pick a different one. Barcodes marked Damaged, WrongTitle, Fraud and so on are greyed out and can't be picked.
+   - **New barcode**: the next unused number. A brand-new title always gets a new barcode.
+   - You can also type a barcode yourself. The line under the box says what it is: *new barcode*, *this title's barcode*, or *belongs to (another title) ... adding it reassigns the barcode*.
+3. Click **Add to sheet #N** (or press Enter). The label goes on the sheet at position N, and the search box clears for the next disc. To use a different position, click it on the sheet first.
 
-What happens to a barcode:
-| | At Finish, inventory.data gets |
+What each choice does to `inventory.data` when you click **Finish**:
+
+| You chose | The barcode list then has |
 |---|---|
 | New barcode | a new record: this title, status Known, 0 rentals |
 | Reused barcode | the same record, set to this title, status **Known**, rentals **0**. This also clears old flags like Damaged or WrongTitle, which described the old disc. |
-| Another title's barcode | after you confirm **Reassign**, the record moves to this title (as above) |
+| Another title's barcode | after you confirm **Reassign**: the barcode moves to this title (as above) |
 
-Nothing is written to inventory.data yet: the barcodes wait in the **session** (the header shows "N barcode change(s) pending"). New titles and added formats, on the other hand, are already in profile.data.
+**The barcodes aren't saved yet.** They wait until you click **Finish**; the top of the window shows how many are waiting ("N barcode change(s) pending"). New titles and added formats, on the other hand, are already saved in `profile.data`.
 
-Made a mistake? Click the label on the sheet in Add discs and **Remove** it; that also drops its pending barcode.
+Made a mistake? Click the label on the sheet (on Add discs) and click **Remove**. That also takes its barcode off the waiting list.
 
 ### 4. Finish
 
-When the stack is done:
+When the stack is done, save the barcodes:
 
-1. In the **Session** panel, click **Finish** and confirm.
-2. Finish first re-checks every pending barcode against inventory.data. If one changed since its label was added, it lists it with **Remove label** or **Reassign anyway**.
-3. It then writes all barcodes in one pass to a new file, checks it, and swaps it in. If any check fails, inventory.data is left untouched and your pending changes are kept.
-4. The green message says how many barcodes were written and reminds you to copy both files back.
+1. On **Add discs**, bottom right, in the **Session** box, click the red **Finish** button and confirm.
+2. The app first checks every waiting barcode against `inventory.data` once more. If the file has changed for one of them since you added its label, it lists it and lets you choose **Remove label** or **Reassign anyway** ([details](Troubleshooting#saving-the-barcodes-stops-with-a-list-of-barcodes-that-changed)).
+3. It then writes all barcodes at once into a new copy of the file, checks that copy, and only then replaces the old file. If any check fails, `inventory.data` stays as it was and your barcodes keep waiting.
+4. A green message says how many barcodes were saved and reminds you to copy both files back. The top of the window now says "no pending changes".
 
-If Finish says inventory.data is out of order, see [Troubleshooting](Troubleshooting#finish-says-inventorydata-is-out-of-order).
+If Finish says inventory.data is out of order, see [Troubleshooting](Troubleshooting#saving-the-barcodes-fails-with-out-of-order).
 
-**Unfinished session:** if the app was closed before Finish, the pending barcodes are kept. Next time, Add discs shows "Unfinished session from ...": **Finish** writes them, **discard** drops them (labels on the sheet and titles already added stay).
+**Closed the app before clicking Finish?** Nothing is lost: the waiting barcodes are kept. Next time, Add discs shows "Unfinished session from ...". Click **Finish** to save them, or **discard** to drop them (labels on the sheet and titles you already added stay either way).
 
 ---
 
@@ -102,7 +104,7 @@ If Finish says inventory.data is out of order, see [Troubleshooting](Troubleshoo
 
 Labels go on **SLS12** sheets: 20 round labels, 4 × 5. Positions are numbered left to right, top to bottom.
 
-![Labels](images/labels.png)
+![Labels](images/labels-dark.png)
 
 **Print the sheet:**
 1. Open the **Labels** tab (or use **Export PDF** above the sheet in Add discs).
@@ -111,13 +113,15 @@ Labels go on **SLS12** sheets: 20 round labels, 4 × 5. Positions are numbered l
 4. Stick each label on the disc whose barcode it shows. The centre dot of each label is waste; the title code is printed there for tracking.
 5. When the sheet is used up, click **Clear sheet**.
 
-**Single labels and reprints:** the **New label** panel on the Labels tab puts a label for any title and barcode on the sheet (search the title, enter the barcode or click **Next free**, pick the format, **Add to sheet**). From **Titles**, *Make label* and *Reprint a label for one of them* do the same. Note: labels made here only go on the sheet. **They don't write anything to inventory.data**; give discs their barcodes in Add discs.
+**Single labels and reprints:** the **New label** box on the Labels tab puts a label for any title and barcode on the sheet (search the title, type the barcode or click **Next free**, pick the format, **Add to sheet**). In **Titles**, *Make label* and *Reprint a label for one of them* do the same. **These labels only go on the sheet: they don't save any barcode into `inventory.data`.** To give a disc a barcode, use Add discs.
 
 The preview on the left shows the selected position exactly as it will print. If the note under the barcode says **IN USE by title ...**, the barcode belongs to a different title in inventory.data and *Add to sheet* stays off (its tooltip says "Barcode belongs to another title").
 
 ### Adjust layout (printer alignment and colours)
 
-**Labels → Label settings → Adjust layout...** opens the label settings:
+On the **Labels** tab, click **Adjust layout...** (top right) to open the label settings:
+
+![Label settings](images/labels-layout-dark.png)
 
 | Section | What it does |
 |---|---|
@@ -126,10 +130,10 @@ The preview on the left shows the selected position exactly as it will print. If
 | **Security squares** | The four small squares on each label: X, Y, **Size** and **Fill** |
 | Text | Position of the barcode digits and title code |
 | Formats | Name and colour per format (DVD white, Blu-ray blue, 4K orange, Nintendo yellow, Xbox green, PlayStation dark blue) |
-| Product type → format | Which label colour each product type gets |
+| Product type → format | Which label colour each kind of title (DVD, PS4, ...) gets |
 | Barcodes | Where the *Next free* search starts (default 200000000) |
 
-Security square **Fill** can be **Format colour**, **Black** or **None**. *None* (or Size 0) leaves that square off the label.
+Security square **Fill** can be **Format colour**, **Black** or **None**. *None* (or Size 0) leaves that square off the label, for example to keep the barcode digits easier to read.
 
 Click **Save** to keep the changes, or **Reset to script defaults** to go back to the original layout. Test with one sheet on plain paper held against an SLS12 sheet before printing a full stack.
 
@@ -138,10 +142,10 @@ Click **Save** to keep the changes, or **Reset to script defaults** to go back t
 ## Editing a title
 
 1. Open **Titles** and search for the title. Use *All / Movies / Games* to narrow the list.
-2. Click the row. The panel on the right shows the poster, details, a tab per format with its barcodes, and the raw fields.
+2. Click the row. The panel on the right shows the poster, the details, one tab per format with its barcodes, and all stored fields.
 3. Click **Edit**. You can change: title, sort name, group name, dates (released, sort date, street date, **do not rent**), rating, genres, runtime, cast, directors, studio, box office, flags (for sale, new for sale, CC), description and poster (**Replace image...**).
 4. **Apply to every format of this title** is on by default (names keep their format suffix). Untick it to change only the selected format.
-5. Click **Save**. The change is written to profile.data right away.
+5. Click **Save**. The change is saved into `profile.data` right away.
 
 ![Titles](images/titles.png)
 
@@ -149,21 +153,21 @@ Good to know:
 - The **group name** is what the kiosk tile shows.
 - A **Do not rent** date takes the title off rental from that date on. Clear it to make the title rentable again.
 - **New for sale** keeps a title out of the carousel.
-- A new poster gets a new file name automatically; the kiosk never overwrites a poster file it already has.
+- A new poster gets a new file name automatically, because the kiosk never replaces a poster file it already has.
 
 ---
 
 ## Managing the carousel
 
-The carousel is the row of posters the kiosk home screen cycles through while idle. Movies are in it when they have the genre **Hit Movies** (1020) or **Top 20 Movies** (1093).
+The carousel is the row of posters the kiosk's start screen cycles through while nobody is using it. A movie is in it when it is tagged with the genre **Hit Movies** or **Top 20 Movies**; the app does that for you.
 
 **One title:** in the Titles panel, next to *In the carousel / Not in the carousel*, click **Add** or **Remove**. This applies to every format of the title.
 
 **The whole list:** open **Titles → Carousel**.
 
-![Carousel](images/carousel.png)
+![Carousel](images/carousel-dark.png)
 
-*(This screenshot is from an earlier build: the explanation above the list is now in the ⓘ tooltip next to "Carousel".)*
+Hover the **ⓘ** next to "Carousel" for a short reminder of the rules below.
 
 The list is in the kiosk's order:
 1. Hit Movies first, then Top 20.
@@ -176,13 +180,13 @@ Greyed rows are titles the kiosk would skip, with the reason (no poster, marked 
 Actions:
 | Button | What it does |
 |---|---|
-| **Move to front** | Sets the sort date to now, which puts it first in its list |
-| **Remove** | Removes Hit Movies / Top 20 from every format and puts the sort date back to the release date |
-| **Add a movie...** (search box) | Adds Hit Movies to every format and sets the sort date to now |
+| **Move to front** | Puts the movie first in its list (by setting its sort date to now) |
+| **Remove** | Takes the movie out of the carousel, for every format (and resets its sort date to the release date) |
+| **Add a movie...** (search box, top right) | Puts a movie into the carousel, at the front |
 
 Carousel changes are saved to profile.data **right away**.
 
-**Why doesn't my title show on the kiosk carousel?** The kiosk only shows titles that are **in stock in the machine**. That needs: the title's barcodes written (Finish), inventory.data and profile.data copied to the kiosk, and the discs scanned in. The app can't see what is in the machine, so its list shows what *can* show.
+**Why doesn't my title show on the kiosk carousel?** The kiosk only shows titles it has **discs for in the machine**. That needs: the title's barcodes saved (Finish), both files copied to the kiosk, and the discs scanned in. The app can't see inside the kiosk, so its list shows what *can* show.
 
 To empty the carousel completely, see [Maintenance → Clear the carousel](Maintenance#clear-the-carousel).
 
@@ -190,46 +194,46 @@ To empty the carousel completely, see [Maintenance → Clear the carousel](Maint
 
 ## Removing a format or a whole title
 
-Use this for a title that was created by mistake, a duplicate, or a format you will never stock.
+Use this for a title created by mistake, a duplicate, or a format you will never stock.
 
-1. **Titles** → click the title → **Remove...** (top of the panel).
-2. If the title has more than one format, choose **only (format) (id)**, e.g. *only Blu-ray 7996*, or **the whole title (N formats)**. A title with one format goes straight to the preview.
-3. Read the preview:
-   - which catalog entries are removed;
-   - whether the title group is deleted too;
+1. Open **Titles**, click the title, then click **Remove...** at the top of the panel on the right.
+2. If the movie has more than one format, choose **only (format) (number)**, e.g. *only DVD 313302*, or **the whole title (N formats)**. A title with one format goes straight to the next step.
+3. Read what the app is about to remove:
+   - which titles;
+   - whether the title group goes too;
    - posters that no other title uses (removed as well);
-   - **how many barcodes in inventory.data still point to it**.
-4. Click **Remove** to do it, or **Cancel remove**.
+   - **how many barcodes in `inventory.data` still point to it**.
+4. Click the red **Remove** to do it, or **Cancel remove** to stop.
 
-What happens to the barcodes: **inventory.data is not changed.** Barcodes of a removed title stay in the file but those discs **no longer rent**. Their title ID is never given to a new title, so they can't suddenly rent as something else. The [Integrity check](Maintenance#integrity-check) lists them as orphaned barcodes. To use such a disc for another title, add it in Add discs and reuse (reassign) its barcode.
+![Remove a whole title](images/titles-remove-dark.png)
 
-Remove is blocked while Add discs has pending barcodes for that title: remove those labels or Finish first.
+What happens to the discs: **`inventory.data` is not changed.** The barcodes of a removed title stay in the file, but those discs **no longer rent**. The removed title's number is never given to a new title, so the discs can't suddenly rent as something else. The [Integrity check](Maintenance#integrity-check) lists them as *orphaned barcodes*. To use such a disc for another title, add it in Add discs and reuse its barcode for the right title.
 
-*No screenshot yet of the Remove... box; it appears as a red box at the top of the Titles panel.*
+You can't remove a title while Add discs still has waiting barcodes for it: remove those labels, or click Finish first.
 
 ---
 
 ## Copying the files back to the kiosk
 
-1. Make sure **Finish** has run (the header says "no pending changes"). Optionally run the [Integrity check](Maintenance#integrity-check).
-2. Copy **both** `profile.data` and `inventory.data` to the kiosk **together**. A new profile.data without the matching inventory.data (or the other way round) leaves barcodes pointing at the wrong or missing titles.
-3. Copy each file under a **temporary name** first, then **rename** it over the old file. With the community kiosk build, the kiosk re-reads profile.data every 120 seconds and could read a half-copied file. (With the stock kiosk build, copy the new profile.data in as `profile.active` instead; the kiosk swaps it in.)
-4. Check the kiosk's data folder for a leftover **`RapidStatus.active`**. It is an old Redbox overlay that **overrides inventory.data** for every barcode it contains. Removing it is a manual step on the kiosk; the app can't do it.
+1. Make sure your barcodes are saved: the top of the window says **"no pending changes"**. If it says barcodes are pending, click **Finish** on Add discs first. Optionally run the [Integrity check](Maintenance#integrity-check).
+2. Copy **both** `profile.data` and `inventory.data` to the kiosk **together**. A new `profile.data` without the matching `inventory.data` (or the other way round) leaves barcodes pointing at wrong or missing titles.
+3. Copy each file under a **temporary name** first, then **rename** it to the real name, replacing the old file. The kiosk checks for a new `profile.data` every 2 minutes and could otherwise read a half-copied file. (If your kiosk still runs Redbox's original data program, it ignores a replaced `profile.data`: copy the new file in under the name `profile.active` instead, and the kiosk swaps it in itself.)
+4. Look in the kiosk's data folder for a leftover file named **`RapidStatus.active`**. It's an old Redbox file that **overrides `inventory.data`** for every barcode it lists. Removing it is done on the kiosk; the app can't do it.
 5. Scan the new discs into the kiosk. New titles appear only once their discs are in the machine.
 
-The kiosk picks up the new profile.data within about 2 minutes, at the next idle start screen.
+The kiosk shows the new catalog within about 2 minutes, the next time it is back on its start screen.
 
 ---
 
 ## Restoring a backup
 
-The app snapshots both files once per app session before the first change, and again at Finish (if Backups are on). To go back:
+With Backups on, the app saves a copy of both files the first time you change something after starting the app, and again every time you click Finish. To go back to one:
 
-1. If Add discs has pending barcodes, Finish or discard them first (pending barcodes live in the session, not in the backup).
+1. If Add discs has barcodes waiting, click **Finish** or **discard** first (waiting barcodes aren't part of a backup).
 2. **Settings → Backups → Show backups.**
 3. Find the backup by date and type (*Before changes*, *After finish*, *Manual*, *Before restore*).
-4. Click **Restore** and confirm. Both files are replaced. The current files are backed up first, so a restore can itself be undone.
+4. Click **Restore** and confirm. Both files are replaced. The app backs up the current files first, so a restore can itself be undone.
 
-Restore writes into the files selected in Settings. If you need the files somewhere else, restore, then copy them.
+Restore writes into the files selected in Settings. If you need the files somewhere else, restore them, then copy them.
 
 More: [Settings and data safety](Settings-and-data-safety).

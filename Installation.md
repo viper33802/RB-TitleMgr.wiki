@@ -42,13 +42,13 @@ Open **Settings** (last tab).
 2. Next to **profile.data**, click **Browse...** and select the copy.
 3. Do the same for **inventory.data**.
 4. Next to **Label export folder**, pick a folder for the label PDFs.
-5. Click **Save & open**. The status bar at the bottom shows the number of tables and inventory records when both files are open.
+5. Click **Save & open**. When both files are open, the bar at the very bottom of the window shows how many tables and barcode records were loaded.
 
-The app writes its changes **directly into the selected files**, so always select copies, never the kiosk's own files.
+The app saves its changes **directly into the files you select**, so always select copies, never the kiosk's own files.
 
 ### 2. Metadata services (for new titles)
 
-Lookups of new titles need free API keys:
+To look up new titles on the internet, the app needs free access keys from two services:
 
 | Field | Where to get it |
 |---|---|
@@ -57,7 +57,7 @@ Lookups of new titles need free API keys:
 
 Paste them into **Settings → Metadata services** and click **Save & open**. Keep these keys private: don't post screenshots of this part of Settings.
 
-Without keys you can still add discs for existing titles, and fill in new titles by hand.
+Without the keys you can still give discs to titles that are already in the catalog, and type in new titles by hand.
 
 ### 3. Backups and appearance
 
