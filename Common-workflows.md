@@ -172,7 +172,7 @@ Hover the **ⓘ** next to "Carousel" for a short reminder of the rules below.
 The list is in the kiosk's order:
 1. Hit Movies first, then Top 20.
 2. Within each: newest **sort date** first, then highest box office.
-3. The kiosk shows the **first 11 that are in stock**. The rest are standby.
+3. The kiosk shows the **first 11 it has discs for**. The rest are standby.
 4. If fewer than 9 qualify, the kiosk hides the carousel.
 
 Greyed rows are titles the kiosk would skip, with the reason (no poster, marked new for sale, do-not-rent date passed). Below the list are the New Releases titles the kiosk uses to top up.
