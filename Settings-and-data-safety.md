@@ -11,7 +11,7 @@
 | **Appearance** | Theme (match system / light / dark) and text size (100-150 %, also Ctrl/Cmd with + − 0) |
 | **Data files** | The copies of `profile.data` and `inventory.data` the app works on, and the label export folder. **Save & open** opens them. |
 | **Backups** | Automatic backups on/off, how many to keep, and the backup list (see below) |
-| **Metadata services** | TMDB bearer token, IGDB client ID and secret ([where to get them](Installation#2-metadata-services-for-new-titles)) |
+| **Movie and game lookups** | TMDB bearer token, IGDB client ID and secret ([where to get them](Installation#2-movie-and-game-lookups-for-new-titles)) |
 
 Label layout and colours are on the **Labels** tab (*Adjust layout...*), not here.
 
@@ -44,7 +44,7 @@ How to restore: [Common workflows → Restoring a backup](Common-workflows#resto
 
 ### Crash safety (always on)
 
-- **`profile.data`:** before a change is written, the parts about to change are saved to a small file next to it (`profile.data.rbtm-journal`). If the app or computer stops in the middle of writing, the next start puts the old contents back, and the bar at the bottom of the window says an interrupted change was undone. After every change, the app reads the result back to check it.
+- **`profile.data`:** before a change is written, the parts about to change are saved to a small file next to it (`profile.data.rbtm-journal`). If the app or computer stops in the middle of writing, the next start puts the old contents back, and the bar at the bottom of the window says the interrupted change was undone. After every change, the app reads the result back to check it.
 - **`inventory.data`** is never changed directly. Finish and the inventory tools write a **new file** next to it (`inventory.data.rbtm-new`), check it (number of records, order, and that every change is there), and only then replace the old file. If any check fails, the old file stays as it was.
 - **Waiting barcodes** (given to discs on Add discs but not saved with Finish yet) are kept in the app's own folder, so they survive closing the app or a crash. The Session log on Add discs records every change you make.
 

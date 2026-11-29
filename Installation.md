@@ -46,7 +46,7 @@ Open **Settings** (last tab).
 
 The app saves its changes **directly into the files you select**, so always select copies, never the kiosk's own files.
 
-### 2. Metadata services (for new titles)
+### 2. Movie and game lookups (for new titles)
 
 To look up new titles on the internet, the app needs free access keys from two services:
 
@@ -55,7 +55,7 @@ To look up new titles on the internet, the app needs free access keys from two s
 | **TMDB bearer token** (movies) | Create an account at themoviedb.org → Settings → API → *API Read Access Token* |
 | **IGDB client ID** and **client secret** (games) | IGDB uses Twitch accounts: register an application at dev.twitch.tv/console, then copy its Client ID and create a Client Secret |
 
-Paste them into **Settings → Metadata services** and click **Save & open**. Keep these keys private: don't post screenshots of this part of Settings.
+Paste them into **Settings → Movie and game lookups** and click **Save & open**. Keep these keys private: don't post screenshots of this part of Settings.
 
 Without the keys you can still give discs to titles that are already in the catalog, and type in new titles by hand.
 

@@ -81,7 +81,7 @@ What each choice does to `inventory.data` when you click **Finish**:
 | Reused barcode | the same record, set to this title, status **Known**, rentals **0**. This also clears old flags like Damaged or WrongTitle, which described the old disc. |
 | Another title's barcode | after you confirm **Reassign**: the barcode moves to this title (as above) |
 
-**The barcodes aren't saved yet.** They wait until you click **Finish**; the top of the window shows how many are waiting ("N barcode change(s) pending"). New titles and added formats, on the other hand, are already saved in `profile.data`.
+**The barcodes aren't saved yet.** They wait until you click **Finish**; the top of the window shows how many are waiting ("N barcode(s) not saved yet"). New titles and added formats, on the other hand, are already saved in `profile.data`.
 
 Made a mistake? Click the label on the sheet (on Add discs) and click **Remove**. That also takes its barcode off the waiting list.
 
@@ -92,11 +92,11 @@ When the stack is done, save the barcodes:
 1. On **Add discs**, bottom right, in the **Session** box, click the red **Finish** button and confirm.
 2. The app first checks every waiting barcode against `inventory.data` once more. If the file has changed for one of them since you added its label, it lists it and lets you choose **Remove label** or **Reassign anyway** ([details](Troubleshooting#saving-the-barcodes-stops-with-a-list-of-barcodes-that-changed)).
 3. It then writes all barcodes at once into a new copy of the file, checks that copy, and only then replaces the old file. If any check fails, `inventory.data` stays as it was and your barcodes keep waiting.
-4. A green message says how many barcodes were saved and reminds you to copy both files back. The top of the window now says "no pending changes".
+4. A green message says how many barcodes were saved and reminds you to copy both files back. The top of the window now says "all changes saved".
 
 If Finish says inventory.data is out of order, see [Troubleshooting](Troubleshooting#saving-the-barcodes-fails-with-out-of-order).
 
-**Closed the app before clicking Finish?** Nothing is lost: the waiting barcodes are kept. Next time, Add discs shows "Unfinished session from ...". Click **Finish** to save them, or **discard** to drop them (labels on the sheet and titles you already added stay either way).
+**Closed the app before clicking Finish?** Nothing is lost: the waiting barcodes are kept. Next time, Add discs says "N barcode(s) from (date) were never saved". Click **Finish** to save them, or **discard** to drop them (labels on the sheet and titles you already added stay either way).
 
 ---
 
@@ -130,12 +130,12 @@ On the **Labels** tab, click **Adjust layout...** (top right) to open the label 
 | **Security squares** | The four small squares on each label: X, Y, **Size** and **Fill** |
 | Text | Position of the barcode digits and title code |
 | Formats | Name and colour per format (DVD white, Blu-ray blue, 4K orange, Nintendo yellow, Xbox green, PlayStation dark blue) |
-| Product type → format | Which label colour each kind of title (DVD, PS4, ...) gets |
+| Label colour per format | Which label colour each format (DVD, PS4, ...) gets |
 | Barcodes | Where the *Next free* search starts (default 200000000) |
 
 Security square **Fill** can be **Format colour**, **Black** or **None**. *None* (or Size 0) leaves that square off the label, for example to keep the barcode digits easier to read.
 
-Click **Save** to keep the changes, or **Reset to script defaults** to go back to the original layout. Test with one sheet on plain paper held against an SLS12 sheet before printing a full stack.
+Click **Save** to keep the changes, **Reset to defaults** to go back to the original layout, or **Revert** to undo your changes since the last Save. Test with one sheet on plain paper held against an SLS12 sheet before printing a full stack.
 
 ---
 
@@ -215,7 +215,7 @@ You can't remove a title while Add discs still has waiting barcodes for it: remo
 
 ## Copying the files back to the kiosk
 
-1. Make sure your barcodes are saved: the top of the window says **"no pending changes"**. If it says barcodes are pending, click **Finish** on Add discs first. Optionally run the [Integrity check](Maintenance#integrity-check).
+1. Make sure your barcodes are saved: the top of the window says **"all changes saved"**. If it says barcodes are not saved yet, click **Finish** on Add discs first. Optionally run the [Integrity check](Maintenance#integrity-check).
 2. Copy **both** `profile.data` and `inventory.data` to the kiosk **together**. A new `profile.data` without the matching `inventory.data` (or the other way round) leaves barcodes pointing at wrong or missing titles.
 3. Copy each file under a **temporary name** first, then **rename** it to the real name, replacing the old file. The kiosk checks for a new `profile.data` every 2 minutes and could otherwise read a half-copied file. (If your kiosk still runs Redbox's original data program, it ignores a replaced `profile.data`: copy the new file in under the name `profile.active` instead, and the kiosk swaps it in itself.)
 4. Look in the kiosk's data folder for a leftover file named **`RapidStatus.active`**. It's an old Redbox file that **overrides `inventory.data`** for every barcode it lists. Removing it is done on the kiosk; the app can't do it.

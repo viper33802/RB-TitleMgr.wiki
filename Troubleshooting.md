@@ -10,8 +10,8 @@ Messages you might see, and what to do. If a word is new to you (Finish, pending
 - [I can't find a VR game when looking it up](#i-cant-find-a-vr-game-when-looking-it-up)
 - [New titles don't show up on the kiosk](#new-titles-dont-show-up-on-the-kiosk)
 - [Carousel changes don't show up on the kiosk](#carousel-changes-dont-show-up-on-the-kiosk)
-- [The app won't save: "changed outside the app"](#the-app-wont-save-changed-outside-the-app)
-- [A Maintenance tool says "barcode changes are pending"](#a-maintenance-tool-says-barcode-changes-are-pending)
+- [The app won't save: a file was "changed by another program"](#the-app-wont-save-a-file-was-changed-by-another-program)
+- [A Maintenance tool says Add discs has barcodes "not saved yet"](#a-maintenance-tool-says-add-discs-has-barcodes-not-saved-yet)
 - [Reporting a problem](#reporting-a-problem)
 
 ---
@@ -77,7 +77,7 @@ Games that only exist for PC VR headsets (SteamVR and similar) aren't listed: th
 ## New titles don't show up on the kiosk
 
 A title appears on the kiosk only when **all** of these are true:
-1. Its barcodes were saved: you clicked **Finish** on Add discs, and the top of the window says *"no pending changes"*.
+1. Its barcodes were saved: you clicked **Finish** on Add discs, and the top of the window says *"all changes saved"*.
 2. **Both** files were copied to the kiosk ([how](Common-workflows#copying-the-files-back-to-the-kiosk)).
 3. **The discs were scanned into the kiosk.** The kiosk only shows titles it has discs for. A title in the catalog with no discs in the machine stays hidden.
 4. There is no leftover file named **`RapidStatus.active`** in the kiosk's data folder. It's an old Redbox file that overrides `inventory.data`.
@@ -89,13 +89,13 @@ After copying, give the kiosk about 2 minutes and let it return to its start scr
 
 Carousel changes are saved to `profile.data` at once. But the kiosk only puts a title in the carousel if it has discs for it in the machine: barcodes saved with **Finish**, both files copied, discs scanned in. If fewer than 9 titles qualify, the kiosk hides the carousel. See [Managing the carousel](Common-workflows#managing-the-carousel).
 
-## The app won't save: "changed outside the app"
+## The app won't save: a file was "changed by another program"
 
 **What it means:** the file on disk is no longer the one the app opened, for example because you copied a newer file over it, or another program changed it. The app refuses to save so it doesn't overwrite those changes.
 
 **What to do:** open **Settings** and click **Save & open** to open the files again, then repeat what you were doing. Waiting barcodes are kept; when you click Finish they are checked against the newly opened file.
 
-## A Maintenance tool says "barcode changes are pending"
+## A Maintenance tool says Add discs has barcodes "not saved yet"
 
 **Where:** you clicked **Apply** on *Clear stale thinning statuses* or *Reset rental counts* (Tools → Maintenance).
 

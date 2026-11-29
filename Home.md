@@ -29,7 +29,7 @@ The kiosk keeps everything in two files. The app changes both, so they always tr
 
 A few ideas come up on every page of this wiki:
 
-**Some changes are saved at once, barcodes wait.** Adding a new title, editing a title or changing the carousel is saved into `profile.data` straight away. Barcodes you give discs on the **Add discs** screen are *not* saved immediately: they wait in a list of **pending barcodes**. The top of the window shows how many are waiting, e.g. *"3 barcode change(s) pending - Finish in Add discs"*.
+**Some changes are saved at once, barcodes wait.** Adding a new title, editing a title or changing the carousel is saved into `profile.data` straight away. Barcodes you give discs on the **Add discs** screen are *not* saved immediately: they wait in a list of **pending barcodes**. The top of the window shows how many are waiting, e.g. *"3 barcode(s) not saved yet - click Finish in Add discs"*; when everything is saved it says *"all changes saved"*.
 
 **The Finish button saves the barcodes.** On the **Add discs** screen, at the bottom right, the **Session** box has a red **Finish** button. Clicking it writes all pending barcodes into `inventory.data` in one go. Until you click Finish, the barcodes are not in the file, and copying the files to the kiosk would leave them out. If you close the app before finishing, the pending barcodes are kept and offered again the next time.
 
