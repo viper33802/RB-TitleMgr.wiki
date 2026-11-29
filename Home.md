@@ -4,7 +4,7 @@ RB TitleManager is a desktop program for keeping a Redbox kiosk's list of movies
 
 **Latest release:** [v0.1.0-alpha.1](https://git.lunatick.dedyn.io/Viper33802/RB-TitleMgr/releases/tag/v0.1.0-alpha.1). This is an early test version. Always work on **copies** of the kiosk's files, and keep the originals until you have checked the result on the kiosk.
 
-![The Add discs screen](images/add-discs-search.png)
+![The Add discs screen](images/add-discs-search-dark.png)
 
 ## What you use it for
 

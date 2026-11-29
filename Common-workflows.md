@@ -38,7 +38,7 @@ Tips:
 
 Type the title printed on the disc into the search box. Each row is one movie or game, with the formats it already has (DVD / Blu-ray / 4K UHD, or the console). Use ↑ ↓ and Enter, or click a row.
 
-![Find a title](images/add-discs-search.png)
+![Find a title](images/add-discs-search-dark.png)
 
 ### 2. Not listed? Create it from TMDB / IGDB
 
@@ -49,7 +49,7 @@ Type the title printed on the disc into the search box. Each row is one movie or
 
 | Matches | Pre-filled form |
 |---|---|
-| ![TMDB matches](images/add-discs-lookup.png) | ![New title form](images/add-discs-new-title.png) |
+| ![TMDB matches](images/add-discs-lookup-dark.png) | ![New title form](images/add-discs-new-title-dark.png) |
 
 No match, or no internet? Click **fill it in by hand**.
 
@@ -62,7 +62,7 @@ Things the form checks:
 
 ### 3. The disc: format and barcode
 
-![Disc step](images/add-discs-disc.png)
+![Disc step](images/add-discs-disc-dark.png)
 
 1. Under **This disc is**, click the disc's format.
    - A **dashed button with a +** (e.g. *4K UHD +*) means the movie doesn't have that format yet. Click it and confirm **Add ...** to add it. The app copies the movie's details into a new title for that format and saves it in `profile.data`.
@@ -147,7 +147,7 @@ Click **Save** to keep the changes, **Reset to defaults** to go back to the orig
 4. **Apply to every format of this title** is on by default (names keep their format suffix). Untick it to change only the selected format.
 5. Click **Save**. The change is saved into `profile.data` right away.
 
-![Titles](images/titles.png)
+![Titles](images/titles-dark.png)
 
 Good to know:
 - The **group name** is what the kiosk tile shows.
